@@ -1,0 +1,53 @@
+package com.example.cardiopredict;
+
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.Paint;
+import android.util.AttributeSet;
+import android.view.View;
+
+public class CanvasPanel extends View {
+    private float[] data;
+    private OnDrawListener onDrawListener;
+
+    public CanvasPanel(Context context) {
+        super(context);
+    }
+
+    public CanvasPanel(Context context, AttributeSet attrs) {
+        super(context, attrs);
+    }
+
+    public CanvasPanel(Context context, AttributeSet attrs, int defStyleAttr) {
+        super(context, attrs, defStyleAttr);
+    }
+
+    public void setData(float[] data) {
+        this.data = data;
+        invalidate();
+    }
+
+    public float[] getData() {
+        return data;
+    }
+
+    public void setOnDrawListener(OnDrawListener listener) {
+        this.onDrawListener = listener;
+    }
+
+    @Override
+    protected void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        if (canvas != null) {
+            canvas.drawColor(Color.BLACK); // Black background
+            if (onDrawListener != null) {
+                onDrawListener.onDraw(canvas);
+            }
+        }
+    }
+
+    public interface OnDrawListener {
+        void onDraw(Canvas canvas);
+    }
+}

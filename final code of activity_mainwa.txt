@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/ecgText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="ECG Image Classifier"
+        android:textSize="18sp" />
+
+    <ImageView
+        android:id="@+id/ecgImageView"
+        android:layout_width="match_parent"
+        android:layout_height="250dp"
+        android:scaleType="fitCenter" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center">
+
+        <Button
+            android:id="@+id/randomImageButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Random Image" />
+
+        <Button
+            android:id="@+id/pickImageButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Pick Image" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/classificationText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Result: None"
+        android:textSize="16sp" />
+</LinearLayout>
